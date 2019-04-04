@@ -19,7 +19,13 @@
 # 二、 钱包（充值地址）的批量生成与维护
 Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行只能生成二进制公钥私钥文件作为钱包，后续操作不如keystore文件格式的钱包方便；因此推荐直接用sdk生成keystore文件格式的钱包，keystore钱包格式参见：https://github.com/jdgcs/aeknow/wiki/Aeternity-keystore-file-format 。目前aeternity官方的sdk支持三种语言，Nodejs：https://github.com/aeternity/aepp-sdk-js ； Python: https://github.com/aeternity/aepp-sdk-python 以及Golang：https://github.com/aeternity/aepp-sdk-go 。其中，Nodejs版本的sdk完成度最高，python的次之，golang的再次之。不过在创建钱包的操作上，三个sdk均可胜任。
 
-
+以安装使用相对简单的[Python SDK](https://github.com/aeternity/aepp-sdk-python)为例， `./aecli account create `即为创建账号文件命令，如：`./aecli account create mywalletname --password mypasswd`即可创建文件名为mywalletname的钱包文件，密码为mypasswd；创建成果后返回消息如：
+```
+<account>
+  Address ___________________________________________ ak_qHCWPAK6AoRSA2Fb9yzDrALXQnNcp6uG5h2QTvZMREC7YkqRJ
+  Path ______________________________________________ /home/aedev/ae/aepy/venv/bin/mywalletname
+</account>
+```
 
 
 # 三、主网币转账操作
