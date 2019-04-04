@@ -1,6 +1,6 @@
-作者：刘洋@aeknow.org；欢迎转载传播，请保持文章的完整性。
+作者：刘洋@aeknow.org；欢迎转载传播，保持文章的完整性即可。
 
-在微信群林峰的提议下，本文尝试简要描述Aeternity的全节点部署、转账、代币转账等操作的实施过程；供交易所、aepp开发者等开发者参考。由于成文仓促，很多地方可能不够细致甚至出现错漏，请不吝指教交流！
+在微信群林峰的提议下，本文尝试简要描述Aeternity的全节点部署、转账、代币转账等操作的实施过程；供交易所、aepp开发者等开发者参考。由于成文仓促，很多地方可能不够细致甚至出现错漏，请不吝指教交流！在github提交issue或者其他任何可联系我的地方交流均可。
 
 # 一、部署Aeternity全节点并同步区块数据
 虽然用官方或者其他公共节点，也可以进行转账等操作，但对资金操作安全要求较高的话，还是建议专业用户自建一个aeternity全节点。在[官方文档](https://github.com/aeternity/aeternity/blob/master/docs/installation.md)中提到了全节点的安装流程；这里以Ubuntu18.04为例：
@@ -17,6 +17,11 @@
 
 如果需要编译源代码安装全节点，请参考：https://github.com/aeternity/aeternity/blob/master/docs/build.md
 # 二、 钱包（充值地址）的批量生成与维护
+Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行只能生成二进制公钥私钥文件作为钱包，后续操作不如keystore文件格式的钱包方便；因此推荐直接用sdk生成keystore文件格式的钱包，keystore钱包格式参见：https://github.com/jdgcs/aeknow/wiki/Aeternity-keystore-file-format 。目前aeternity官方的sdk支持三种语言，Nodejs：https://github.com/aeternity/aepp-sdk-js ； Python: https://github.com/aeternity/aepp-sdk-python 以及Golang：https://github.com/aeternity/aepp-sdk-go 。其中，Nodejs版本的sdk完成度最高，python的次之，golang的再次之。不过在创建钱包的操作上，三个sdk均可胜任。
+
+
+
+
 # 三、主网币转账操作
 ## 转账的基本流程
 ## 转入及交易确认
