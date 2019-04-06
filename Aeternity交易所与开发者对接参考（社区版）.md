@@ -59,7 +59,7 @@ Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网�
 
 如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示代码以及https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 的文档；注意PHP代码通过api生成tx后，用的是golang sdk对tx进行签名。官方提供了一个交易检测工具：https://goggles.aepps.com/，可以检测tx的有效性。
 # 四、Aeternity 链上 ERC20代币转账操作（智能合约调用）
-## 转换地址格式
-## 调用智能合约
+## 4.1 转换地址格式
+## 4.2 调用智能合约（代币转账）
 # 五、鸣谢
 * 感谢林峰提出撰写本文档的建议，并提供指导资料
