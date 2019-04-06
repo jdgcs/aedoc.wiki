@@ -57,7 +57,7 @@ Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网�
 
 通过sdk成功广播tx之后，一般通过tx的区块高度来判断是否成功，如果tx hash信息不存在，说明没有广播；如果tx 高度为-1，说明tx广播出去到交易池（mempool）但未能成功打包；如果tx 高度为正整数，说明成功交易，等待一定的区块高度之后，即可认为安全交易。
 
-如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示代码以及https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 的文档；注意PHP代码通过api生成tx后，用的是golang sdk对tx进行签名。官方提供了一个交易检测工具：https://goggles.aepps.com/，可以检测tx的有效性，并报告问题tx的具体问题。
+如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示代码以及https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 的文档；注意PHP代码通过api生成tx后，用的是golang sdk对tx进行签名。官方提供了一个交易检测工具：https://goggles.aepps.com/ ，可以检测tx的有效性，并报告问题tx的具体问题。
 # 四、Aeternity 链上 ERC20代币转账操作（智能合约调用）
 ## 4.1 转换地址格式
 ## 4.2 调用智能合约（代币转账）
