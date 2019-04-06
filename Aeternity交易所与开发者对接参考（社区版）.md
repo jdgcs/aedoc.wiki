@@ -3,13 +3,13 @@
 在微信群林峰的提议下，本文尝试简要描述Aeternity的全节点部署、转账、代币转账等操作的实施过程；供交易所、aepp开发者等开发者参考。由于成文仓促，很多地方可能不够细致甚至出现错漏，请不吝指教交流！在github提交issue或者其他任何可联系我的地方交流均可。
 
 # 一、部署Aeternity全节点并同步区块数据
-虽然用官方或者其他公共节点，也可以进行转账等操作，但对资金操作安全要求较高的话，还是建议专业用户自建一个aeternity全节点。在[官方文档](https://github.com/aeternity/aeternity/blob/master/docs/installation.md)中提到了全节点的安装流程；这里以Ubuntu18.04为例：
+虽然用官方或者其他公共节点，也可以进行转账等操作，但对资金操作安全要求较高的话，还是建议专业用户自建一个aeternity全节点。在[官方文档](https://github.com/aeternity/aeternity/blob/master/docs/installation.md)中提到全节点的安装流程；这里以Ubuntu18.04为例：
 
 1、安装全节点运行依赖：
 
  `sudo apt-get install libsodium23 libssl1.0.0`
 
-2、下载发行版二进制文件解压缩运行，或者编译后运行。到https://github.com/aeternity/aeternity/releases 选择最新版本，下载，解压缩。
+2、下载发行版二进制文件解压缩运行。到https://github.com/aeternity/aeternity/releases 选择最新版本，下载，解压缩。
 
 3、在解压缩目录下创建aeternity.yaml文件作为启动配置文件，详细的配置文件说明可以参考https://github.com/jdgcs/aedoc/blob/master/basics/aeternity_full.yaml 。一份简单可用的配置如：https://github.com/jdgcs/aedoc/blob/master/basics/aeternity.yaml ，这里需要特别注意的是：修改配置文件的话，请注意缩进为两个空格，而不是tab键。
 
@@ -17,9 +17,9 @@
 
 如果需要编译源代码安装全节点，请参考：https://github.com/aeternity/aeternity/blob/master/docs/build.md
 # 二、 钱包（充值地址）的批量生成与维护
-Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行只能生成二进制公钥私钥文件作为钱包，后续操作不如keystore文件格式的钱包方便；因此推荐直接用sdk生成keystore文件格式的钱包，keystore钱包格式参见：https://github.com/jdgcs/aeknow/wiki/Aeternity-keystore-file-format 。目前aeternity官方的sdk支持三种语言，Nodejs：https://github.com/aeternity/aepp-sdk-js ； Python: https://github.com/aeternity/aepp-sdk-python 以及Golang：https://github.com/aeternity/aepp-sdk-go 。其中，Nodejs版本的sdk完成度最高，python的次之，golang的再次之。不过在创建钱包的操作上，三个sdk均可胜任。
+Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行只能生成二进制公钥私钥文件作为钱包，后续操作不如keystore文件格式的钱包方便；因此推荐直接用sdk生成keystore文件格式的钱包，keystore钱包格式参见：https://github.com/jdgcs/aeknow/wiki/Aeternity-keystore-file-format 。目前aeternity官方的sdk支持三种语言，Nodejs：https://github.com/aeternity/aepp-sdk-js ； Python: https://github.com/aeternity/aepp-sdk-python 以及Golang：https://github.com/aeternity/aepp-sdk-go 。其中，Nodejs版本的sdk完成度最高，python的次之，golang的再次之。在创建钱包的操作上，三个sdk均可胜任。
 
-以安装使用相对简单的[Python SDK](https://github.com/aeternity/aepp-sdk-python)为例， `./aecli account create `即为创建账号文件命令，如：`./aecli account create mywalletname --password mypasswd`即可创建文件名为mywalletname的钱包文件，密码为mypasswd；创建成功后返回消息如：
+以[Python SDK](https://github.com/aeternity/aepp-sdk-python)为例，下载安装完成后，运行 `./aecli account create `即为创建账号文件命令，如：`./aecli account create mywalletname --password mypasswd`即可创建文件名为mywalletname的钱包文件，密码为mypasswd；创建成功后返回消息如下：
 ```
 <account>
   Address ___________________________________________ ak_qHCWPAK6AoRSA2Fb9yzDrALXQnNcp6uG5h2QTvZMREC7YkqRJ
@@ -29,9 +29,9 @@ Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行�
 
 
 # 三、主网币转账操作
-Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网上交易；主网币转账的交易类型为SpendTX。一个tx（交易）的完成过程大概可以分为三步：建立一个tx、对tx签名、广播tx；广播成功即为交易成功。 官方转账API文档对转账有一个简要的描述：https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md ，不过实际转账过程中，直接用SDK更方便。
+Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网上交易；主网币转账的交易类型为SpendTX。一个tx（交易）的完成过程大概可以分为三步：建立一个tx、对tx签名、广播tx；广播成功即为交易成功；使用SDK的话，可以省去分步操作。 官方转账API文档对转账有一个简要的描述：https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 。实际转账过程中，结合需求来选择直接用SDK还是自定义tx。
 
-还是以Python SDK为例，为了默认直接使用本地节点转账，修改`./venv/lib/python3.6/site-packages/aeternity/__main__.py`中 https://sdk-mainnet.aepps.com 为http://127.0.0.1:3013，执行 `./aecli account spend mywalletname ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 20000 --password mypasswd` 即可转账：往地址ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 转出20000 aettos，也就是20000x10^-18 ae。执行成功返回为：
+还是以Python SDK为例，为了默认直接使用本地节点转账，修改`./venv/lib/python3.6/site-packages/aeternity/__main__.py`中 https://sdk-mainnet.aepps.com 为本地节点http://127.0.0.1:3013，执行 `./aecli account spend mywalletname ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 20000 --password mypasswd` 即可转账：往地址ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 转出20000 aettos，也就是20000x10^-18 ae。执行成功返回为：
 ```
 <spend transaction>
   <data>
@@ -57,7 +57,7 @@ Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网�
 
 通过sdk成功广播tx之后，一般通过tx的区块高度来判断是否成功，如果tx hash信息不存在，说明没有广播；如果tx 高度为-1，说明tx广播出去到交易池（mempool）但未能成功打包；如果tx 高度为正整数，说明成功交易，等待一定的区块高度之后，即可认为安全交易。
 
-如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示代码以及https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 的文档；注意PHP代码通过api生成tx后，用的是golang sdk对tx进行签名。官方提供了一个交易检测工具：https://goggles.aepps.com/，可以检测tx的有效性。
+如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示代码以及https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 的文档；注意PHP代码通过api生成tx后，用的是golang sdk对tx进行签名。官方提供了一个交易检测工具：https://goggles.aepps.com/，可以检测tx的有效性，并报告问题tx的具体问题。
 # 四、Aeternity 链上 ERC20代币转账操作（智能合约调用）
 ## 4.1 转换地址格式
 ## 4.2 调用智能合约（代币转账）
