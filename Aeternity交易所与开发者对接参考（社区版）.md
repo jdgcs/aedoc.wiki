@@ -30,9 +30,34 @@ Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行�
 
 # 三、主网币转账操作
 Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网上交易；主网币转账的交易类型为SpendTX。一个tx（交易）的完成过程大概可以分为三步：建立一个tx、对tx签名、广播tx；广播成功即为交易成功。 官方转账API文档对转账有一个简要的描述：https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md ，不过实际转账过程中，直接用SDK更方便。
-## 转账的基本流程
-## 转入及交易确认
-## 转出及交易确认
+
+还是以Python SDK为例，为了默认直接使用本地节点转账，修改./venv/lib/python3.6/site-packages/aeternity/__main__.py中 https://sdk-mainnet.aepps.com 为http://127.0.0.1:3013，执行 `./aecli account spend mywalletname ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 20000 --password mypasswd` 即可转账：往地址ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 转出20000 aettos，也就是20000x10^-18 ae。执行成功返回为：
+```
+<spend transaction>
+  <data>
+    Tag _____________________________________________ 12
+    Vsn _____________________________________________ 1
+    Sender id _______________________________________ ak_24jcHLTZQfsou7NvomRJ1hKEnjyNqbYSq2Az7DmyrAyUHPq8uR
+    Recipient id ____________________________________ ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C
+    Amount __________________________________________ 20000
+    Fee _____________________________________________ 16780000000000
+    Ttl _____________________________________________ 0
+    Nonce ___________________________________________ 19202
+    Payload _________________________________________ 
+  </data>
+  Metadata
+  Tx ________________________________________________ tx_+J8LAfhCuEAff7IaDZFtlc7VKv2yvbsH0Upcst5tkIUSpRymCUb0dF0xRVQMliZWPL65bFOXG0XANhJNFPAlUdFoWPpVOSQLuFf4VQwBoQGMLQ+rxnBMerzaTwAOr+5ACVJdLKmw7Rtz3WXTBaip66EBxSR965r0/OrkKyuAbQ5KZaOhls5dTvKOG8Eiy9CisFyCTiCGD0Ll8HgAAIJLAoCFa5LN
+  Hash ______________________________________________ th_qYLBGTKJCB6cHXsEF2GECLmD2bMqcLYA1NUa4s9uoNujM5CWL
+  Signature _________________________________________ sg_581r7KWnxPJaeb7f4Xr5sdQdRCFMoLvqqwimmJRLMaN5G8PrhvoY91izszrZfpd3fkgshnXTHYvTZjfy64tUDMYvvJbUr
+  Network id ________________________________________ ae_mainnet
+</spend transaction>
+```
+
+然后在区块浏览器aeknow可以根据tx hash查看交易细节：https://www.aeknow.org/block/transaction/th_qYLBGTKJCB6cHXsEF2GECLmD2bMqcLYA1NUa4s9uoNujM5CWL
+
+通过sdk成功广播tx之后，一般通过tx的区块高度来判断是否成功，如果tx hash信息不存在，说明没有广播；如果tx 高度为-1，说明tx广播出去到交易池（mempool）但未能成功打包；如果tx 高度为正整数，说明成功交易，等待一定的区块高度之后，即可认为安全交易。
+
+如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示，注意这里通过api生成tx后，用的是golang sdk签名。官方提供了一个交易检测工具：https://goggles.aepps.com/，可以检测tx的有效性。
 # 四、Aeternity 链上 ERC20代币转账操作（智能合约调用）
 # 五、鸣谢
 * 感谢林峰提出撰写本文档的建议，并提供指导资料
