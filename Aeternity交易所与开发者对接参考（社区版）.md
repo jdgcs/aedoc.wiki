@@ -31,7 +31,7 @@ Aeternity的公钥私钥基于ed25199的数字签名算法，全节点命令行�
 # 三、主网币转账操作
 Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网上交易；主网币转账的交易类型为SpendTX。一个tx（交易）的完成过程大概可以分为三步：建立一个tx、对tx签名、广播tx；广播成功即为交易成功。 官方转账API文档对转账有一个简要的描述：https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md ，不过实际转账过程中，直接用SDK更方便。
 
-还是以Python SDK为例，为了默认直接使用本地节点转账，修改./venv/lib/python3.6/site-packages/aeternity/__main__.py中 https://sdk-mainnet.aepps.com 为http://127.0.0.1:3013，执行 `./aecli account spend mywalletname ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 20000 --password mypasswd` 即可转账：往地址ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 转出20000 aettos，也就是20000x10^-18 ae。执行成功返回为：
+还是以Python SDK为例，为了默认直接使用本地节点转账，修改`./venv/lib/python3.6/site-packages/aeternity/__main__.py`中 https://sdk-mainnet.aepps.com 为http://127.0.0.1:3013，执行 `./aecli account spend mywalletname ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 20000 --password mypasswd` 即可转账：往地址ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C 转出20000 aettos，也就是20000x10^-18 ae。执行成功返回为：
 ```
 <spend transaction>
   <data>
