@@ -59,10 +59,13 @@ Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网�
 
 如果需要自己逐步构建tx然后广播的话，可以参考https://github.com/jdgcs/aedoc/blob/master/basics/tx.php 的PHP展示代码以及https://github.com/aeternity/protocol/blob/master/node/api/spend_api_usage.md 的文档；注意PHP代码通过api生成tx后，用的是golang sdk对tx进行签名。官方提供了一个交易检测工具：https://goggles.aepps.com/ ，可以检测tx的有效性，并报告问题tx的具体问题。
 
-## 3.1 用户充值
+## 3.1 用户充值及提现
 交易所以及aepp等开发中，用户充值是最常见的开发需求。Aeternity的充值，可能采取两种充值模式：一种是单地址，通过类似memo的payload标识用户id来确认充值账号；一种是批量生成多地址，每个用户对应一个充值地址。不同操作各有利弊，开发者结合自己的需求来选择。如果未来业务涉及Aeternity代币（token）的话，建议为每个用户创建一个地址。
 
-## 3.2 用户提现
+在处理用户充值的过程中，可以通过api获取账号余额等信息，如 `curl http://127.0.0.1:3013/v2/accounts/ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C` 获取的信息如：`{"balance":3964069320000000106180,"id":"ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C","nonce":3}`。其中，balance为账号余额，Aeternity默认小数点后18位有效数。可以通过实时抓取最新交易来触发更新账户余额，相关api参见：http://aeternity.com/api-docs/?config=https://raw.githubusercontent.com/aeternity/aeternity/master/apps/aehttp/priv/swagger.json
+
+## 3.2 获取交易历史
+由于Aeternity账户本身无法查看交易，因此需要将交易抓取后存入数据库，或者通过第三方api来获取交易历史。自建数据库存储历史tx可以参考https://github.com/aeternity/aepp-middleware，调用第三方api可以参考：https://github.com/jdgcs/aedoc/wiki/Aeknow-api#transaction-history-of-an-account
 
 # 四、Aeternity 链上 ERC20代币转账操作（智能合约调用）
 ## 4.1 转换地址格式
