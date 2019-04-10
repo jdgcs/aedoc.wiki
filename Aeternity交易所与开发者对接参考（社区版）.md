@@ -65,7 +65,7 @@ Aeternity的交易类型比较多，如AENS、预言机等操作，均为主网�
 在处理用户充值的过程中，可以通过api获取账号余额等信息，如 `curl http://127.0.0.1:3013/v2/accounts/ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C` 获取的信息如：`{"balance":3964069320000000106180,"id":"ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C","nonce":3}`。其中，balance为账号余额，Aeternity默认小数点后18位有效数。可以通过实时抓取最新交易来触发更新账户余额，相关api参见：http://aeternity.com/api-docs/?config=https://raw.githubusercontent.com/aeternity/aeternity/master/apps/aehttp/priv/swagger.json
 
 ## 3.2 获取交易历史
-由于Aeternity账户本身无法查看交易，因此需要将交易抓取后存入数据库，或者通过第三方api来获取交易历史。自建数据库存储历史tx可以参考https://github.com/aeternity/aepp-middleware，调用第三方api可以参考：https://github.com/jdgcs/aedoc/wiki/Aeknow-api#transaction-history-of-an-account
+由于Aeternity账户本身无法查看交易，因此需要将交易抓取后存入数据库，或者通过第三方api来获取交易历史。自建数据库存储历史tx可以参考https://github.com/aeternity/aepp-middleware ，调用第三方api可以参考：https://github.com/jdgcs/aedoc/wiki/Aeknow-api#transaction-history-of-an-account
 
 # 四、Aeternity 链上 ERC20代币转账操作（智能合约调用）
 ## 4.1 转换地址格式
