@@ -1,6 +1,9 @@
 # Total coins in realtime:
 https://www.aeknow.org/api/totalcoins
 
+# Account info
+https://www.aeknow.org/api/account/ak_address e.g:https://www.aeknow.org/api/account/ak_2Vpk2GAXwCfMNVMrE1zNrT6ASMY14dMtujHKN6P74CozMSSy4C
+
 # Transaction history of an account
 ## Default
 https://www.aeknow.org/api/tx/ak_account
